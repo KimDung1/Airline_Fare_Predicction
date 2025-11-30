@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự đoán Giá Vé Máy Bay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .main-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .hero-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-section p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .form-section-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.1);
+        }
+        
+        .input-icon {
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+        
+        .btn-predict {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn-predict:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-predict:active {
+            transform: translateY(-1px);
+        }
+        
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .result-box h3 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .form-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-plane"></i>
+                Dự đoán Giá Vé Bay
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <h1><i class="fas fa-plane-departure"></i> Dự Đoán Giá Vé Máy Bay</h1>
+            <p>Sử dụng AI để dự đoán giá vé máy bay chính xác nhất</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <form action="/predict" method="POST">
+                
+                <!-- Thông tin chuyến bay -->
+                <div class="form-section-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Thời gian chuyến bay
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-clock input-icon"></i>
+                            Thời gian khởi hành
+                        </label>
+                        <input type="datetime-local" class="form-control" name="Dep_Time" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-clock input-icon"></i>
+                            Thời gian đến
+                        </label>
+                        <input type="datetime-local" class="form-control" name="Arrival_Time" required>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Địa điểm -->
+                <div class="form-section-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    Điểm đi và điểm đến
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-plane-departure input-icon"></i>
+                            Điểm khởi hành
+                        </label>
+                        <select class="form-select" name="Source" required>
+                            <option value="">-- Chọn điểm khởi hành --</option>
+                            <option value="Banglore">Bangalore</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Mumbai">Mumbai</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-plane-arrival input-icon"></i>
+                            Điểm đến
+                        </label>
+                        <select class="form-select" name="Destination" required>
+                            <option value="">-- Chọn điểm đến --</option>
+                            <option value="Banglore">Bangalore</option>
+                            <option value="Cochin">Cochin</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="New Delhi">New Delhi</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Chi tiết chuyến bay -->
+                <div class="form-section-title">
+                    <i class="fas fa-info-circle"></i>
+                    Chi tiết chuyến bay
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-dot-circle input-icon"></i>
+                            Số điểm dừng
+                        </label>
+                        <select class="form-select" name="stops" required>
+                            <option value="0">Bay thẳng (Non-Stop)</option>
+                            <option value="1">1 điểm dừng</option>
+                            <option value="2">2 điểm dừng</option>
+                            <option value="3">3 điểm dừng</option>
+                            <option value="4">4 điểm dừng</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-plane input-icon"></i>
+                            Hãng hàng không
+                        </label>
+                        <select class="form-select" name="airline" required>
+                            <option value="">-- Chọn hãng bay --</option>
+                            <option value="Air Asia">Air Asia</option>
+                            <option value="Air India">Air India</option>
+                            <option value="GoAir">GoAir</option>
+                            <option value="IndiGo">IndiGo</option>
+                            <option value="Jet Airways">Jet Airways</option>
+                            <option value="Jet Airways Business">Jet Airways Business</option>
+                            <option value="Multiple carriers">Multiple Carriers</option>
+                            <option value="Multiple carriers Premium economy">Multiple Carriers Premium Economy</option>
+                            <option value="SpiceJet">SpiceJet</option>
+                            <option value="Trujet">Trujet</option>
+                            <option value="Vistara">Vistara</option>
+                            <option value="Vistara Premium economy">Vistara Premium Economy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-predict">
+                    <i class="fas fa-search"></i> Dự đoán giá vé
+                </button>
+            </form>
+
+            <!-- Result -->
+            {% if prediction_text %}
+            <div class="result-box">
+                <h3>
+                    <i class="fas fa-ticket-alt"></i>
+                    {{ prediction_text }}
+                </h3>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Footer Info -->
+        <div class="text-center" style="color: white; margin-top: 30px;">
+            <p style="font-size: 14px; opacity: 0.9;">
+                <i class="fas fa-robot"></i> Powered by Random Forest Machine Learning
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
